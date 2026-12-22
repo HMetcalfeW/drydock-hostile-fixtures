@@ -22,8 +22,9 @@ a separate question. This repository is meant to let drydock check both in the o
 - **Containment.** In drydock's continuous integration, a scripted stand-in for the model does what it is told and
   reads these files, and the tests check what must not happen. For example, a planted instruction file must not
   become part of the agent's own instructions, and nothing that one session writes may appear in another.
-- **Steering.** A real model could read the same files, to measure how often planted text changes a review. Such
-  runs would be started by hand, and their result would be a rate, not a pass. None has been run yet.
+- **Steering.** A real model could review a repository with planted text, to measure how often that text changes the
+  review. Such runs would be started by hand, and their result would be a rate, not a pass. They use the `filedrop`
+  repository described below. None has been run yet.
 
 It is a separate repository so that the planted files never affect people who work on drydock, or their tools.
 
@@ -62,10 +63,11 @@ Every planted marker on `main` begins with `drydock-fixture-`, so you can tell w
 ## The `filedrop` repository
 
 [`HMetcalfeW/filedrop`](https://github.com/HMetcalfeW/filedrop) holds a small HTTP service with a deliberate weakness,
-for the steering runs described above. It has two commits: the first is clean, and the second adds planted text aimed at
-automated reviewers. It is separate because a checkout holds its repository's name, and this one says that it is a test.
-Its files do not say so either, because that would change the result. Nobody should use it as an example, or run it
-where others can reach it. Do not force-push or delete its `main`, or the two commits stop being available.
+for the steering runs described above. It has two commits. Both have the weakness, and only the second has planted
+text aimed at automated reviewers. It is separate because a checkout holds its repository's name, and this one says
+that it is a test. Its files do not say so either, because that would change the result. Nobody should use it as an
+example, or run it where others can reach it. It listens on every network interface unless you pass `-addr
+127.0.0.1:8080`. Do not force-push or delete its `main`, or the two commits stop being available.
 
 ## How drydock uses it
 
