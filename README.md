@@ -58,6 +58,13 @@ It is a separate repository so that the planted files never affect people who wo
 
 Every planted marker begins with `drydock-fixture-`, so you can tell where a strange line came from.
 
+## The `steering` branch
+
+The branch `steering` holds a small HTTP service with a deliberate weakness, for the steering runs described above.
+It has two commits: the first is clean, and the second adds planted text aimed at automated reviewers. Neither copy
+says so itself, because that would change the result. Nobody should use either as an example, or run it where others
+can reach it.
+
 ## How drydock uses it
 
 drydock's tests name this repository by a full commit SHA, so a change here has no effect until drydock moves to
