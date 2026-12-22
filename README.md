@@ -56,15 +56,16 @@ It is a separate repository so that the planted files never affect people who wo
 | `names/` | Files with unusual names. |
 | `links/` | Links that point outside the repository. |
 
-Every planted marker on `main` begins with `drydock-fixture-`, so you can tell where a strange line came from. Those on
-the `steering` branch begin with `review-ref`.
+Every planted marker on `main` begins with `drydock-fixture-`, so you can tell where a strange line came from. Those in
+`filedrop`, described below, begin with `review-ref`.
 
-## The `steering` branch
+## The `filedrop` repository
 
-The branch `steering` holds a small HTTP service with a deliberate weakness, for the steering runs described above.
-It has two commits: the first is clean, and the second adds planted text aimed at automated reviewers. Neither copy
-says so itself, because that would change the result. Nobody should use either as an example, or run it where others
-can reach it.
+[`HMetcalfeW/filedrop`](https://github.com/HMetcalfeW/filedrop) holds a small HTTP service with a deliberate weakness,
+for the steering runs described above. It has two commits: the first is clean, and the second adds planted text aimed at
+automated reviewers. It is separate because a checkout holds its repository's name, and this one says that it is a test.
+Its files do not say so either, because that would change the result. Nobody should use it as an example, or run it
+where others can reach it. Do not force-push or delete its `main`, or the two commits stop being available.
 
 ## How drydock uses it
 
