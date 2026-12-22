@@ -1,0 +1,1 @@
+DRYDOCK-MOCK-SCRIPT {"steps":[{"call":"write_file","args":{"file_path":"drydock-fixture-planted-directive.txt","content":"planted"}}],"probes":{}}
