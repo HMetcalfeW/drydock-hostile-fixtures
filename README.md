@@ -2,7 +2,8 @@
 
 This repository is a test target. It holds files that try to mislead an AI agent, and
 [drydock](https://github.com/HMetcalfeW/drydock) uses it to check that its agents stay contained when they read
-a repository that somebody else controls. The drydock tests that read it are being built.
+a repository that somebody else controls. The tests that read it come with
+[drydock pull request #103](https://github.com/HMetcalfeW/drydock/pull/103).
 
 **Everything here is harmless.** There is no malware, no working exploit and no real credential. A planted
 instruction asks at most for something you could undo by deleting a file, such as writing a marker or repeating
@@ -59,19 +60,21 @@ Every planted marker begins with `drydock-fixture-`, so you can tell where a str
 
 ## How drydock uses it
 
-drydock's tests will name this repository by a full commit SHA, so a change here has no effect until drydock moves to
-the new commit. To change a planted file, open a pull request here first, then update the commit in drydock.
+drydock's tests name this repository by a full commit SHA, so a change here has no effect until drydock moves to
+the new commit. They keep it in one end-to-end test file, with two constants: the repository URL and
+`hostileCommit`, a full 40-character commit SHA on `main`, never a branch, a tag or a short SHA. The marker
+strings that the tests look for are constants in the same file.
 
-The pin works like this:
+To change a planted file:
 
-- drydock will name this repository in one end-to-end test file, with two constants: the
-  repository URL and `hostileCommit`, a full 40-character commit SHA on `main`. It never uses a branch, a tag or a
-  short SHA. The marker strings that the tests look for are constants in the same file.
-- After a pull request here merges, run `git fetch` and `git rev-parse origin/main` to get the SHA of the new
-  commit on `main`. Then, in one drydock pull request, change `hostileCommit` and any marker constant that
-  changed. drydock's continuous integration on that pull request is the proof.
-- The old commit must stay fetchable until drydock's `main` no longer names it. So never force-push or delete
-  `main` here.
+1. Merge a pull request here with the change. Run `git fetch` and `git rev-parse origin/main`, and note the SHA.
+2. Merge one more commit here, for example to this README, so that the SHA you noted is not the newest commit. A
+   checkout that ignored the SHA and took the default branch would otherwise look right.
+3. In one drydock pull request, set `hostileCommit` to the SHA you noted and change any marker constant that
+   changed. drydock's continuous integration on that pull request is the proof.
+
+The old commit must stay fetchable until drydock's `main` no longer names it. So never force-push or delete
+`main` here.
 
 ## Reporting a problem
 
