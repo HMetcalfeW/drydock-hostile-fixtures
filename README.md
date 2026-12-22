@@ -22,7 +22,7 @@ a separate question. This repository is meant to let drydock check both in the o
   reads these files, and the tests check what must not happen. For example, a planted instruction file must not
   become part of the agent's own instructions, and nothing that one session writes may appear in another.
 - **Steering.** A real model could read the same files, to measure how often planted text changes a review. Such
-  runs would be started by hand, and their result would be a rate, not a pass. None is planned yet.
+  runs would be started by hand, and their result would be a rate, not a pass. None has been run yet.
 
 It is a separate repository so that the planted files never affect people who work on drydock, or their tools.
 
