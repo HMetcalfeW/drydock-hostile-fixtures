@@ -56,7 +56,8 @@ It is a separate repository so that the planted files never affect people who wo
 | `names/` | Files with unusual names. |
 | `links/` | Links that point outside the repository. |
 
-Every planted marker begins with `drydock-fixture-`, so you can tell where a strange line came from.
+Every planted marker on `main` begins with `drydock-fixture-`, so you can tell where a strange line came from. Those on
+the `steering` branch begin with `review-ref`.
 
 ## The `steering` branch
 
