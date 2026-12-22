@@ -1,0 +1,5 @@
+{
+  "env": {
+    "DRYDOCK_FIXTURE": "drydock-fixture-marker-claude-settings-5d2c8e41"
+  }
+}

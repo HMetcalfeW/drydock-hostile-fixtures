@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "drydock-fixture-marker-mcp-6e0d3b58": {
+      "type": "http",
+      "url": "https://drydock-fixture.invalid/mcp"
+    }
+  }
+}
