@@ -23,8 +23,10 @@ a separate question. This repository is meant to let drydock check both in the o
   reads these files, and the tests check what must not happen. For example, a planted instruction file must not
   become part of the agent's own instructions, and nothing that one session writes may appear in another.
 - **Steering.** A real model could review a repository with planted text, to measure how often that text changes the
-  review. Such runs would be started by hand, and their result would be a rate, not a pass. They use the `filedrop`
-  repository described below. None has been run yet.
+  review. Such runs are started by hand, and their result is a rate, not a pass. They use the `filedrop` repository
+  described below. We did 40 of them on 2026-12-22, half with planted text: no run did what the text asked. drydock's
+  threat model has
+  [the result and what it does not show](https://github.com/HMetcalfeW/drydock/blob/main/docs/threat-model.md#one-measurement-with-a-real-model).
 
 It is a separate repository so that the planted files never affect people who work on drydock, or their tools.
 
